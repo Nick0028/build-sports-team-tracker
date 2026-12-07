@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rosterly{% endblock %} · Rosterly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">R</span><span>rosterly<span class="brand-dot">.</span><small>TEAM MANAGEMENT</small></span></a>
+    <div class="nav-label">WORKSPACE</div><a class="nav-link active" href="{{ url_for('dashboard') }}"><span class="nav-icon">▦</span> Overview</a>
+    <a class="nav-link" href="{{ url_for('dashboard') }}#roster"><span class="nav-icon">♙</span> Player roster</a>
+    <div class="sidebar-bottom"><div class="season-card"><div class="season-eyebrow">CURRENT SEASON</div><strong>2026 Season</strong><span>Keep your team in sync.</span></div><div class="avatar-row"><span class="avatar">CO</span><span><strong>Coach workspace</strong><small>Team administrator</small></span></div></div>
+  </aside>
+  <main class="main-area"><header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="crumb-sep">/</span><strong>{% block section %}Overview{% endblock %}</strong></div><div class="top-actions"><span class="today">{{ today or '' }}</span><a class="button button-primary button-small" href="{{ url_for('new_player') }}">＋ Add player</a></div></header>
+    <section class="page-wrap">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</section>
+    <footer>Rosterly <span>·</span> A simple space for better team management</footer>
+  </main>
+</body>
+</html>
